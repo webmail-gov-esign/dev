@@ -1,502 +1,501 @@
-<!DOCTYPE html>
+codigo esta perfeito, remove apenas as palavra simulaçao e fake e troca por palavras aleatoria, a idea é ser simulaçao, mas n parecer simulaçao
+
+
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Webred GOV</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #ffffff;
-            color: #333;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        header {
-            background: linear-gradient(to right, #ff0000, #ffffff);
-            color: #fff;
-            padding: 10px;
-            text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            position: relative;
-        }
-        .logout-btn {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background-color: #ffffff;
-            color: #ff0000;
-            border: none;
-            padding: 5px 10px;
-            cursor: pointer;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-        .logout-btn:hover {
-            background-color: #ffcccc;
-        }
-        nav {
-            background-color: #ff0000;
-            padding: 10px;
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-        }
-        nav button {
-            background-color: #ffffff;
-            color: #ff0000;
-            border: none;
-            padding: 10px 15px;
-            cursor: pointer;
-            border-radius: 5px;
-            transition: background-color 0.3s, transform 0.2s;
-        }
-        nav button:hover {
-            background-color: #ffcccc;
-            transform: scale(1.05);
-        }
-        .container {
-            display: flex;
-            height: calc(100vh - 100px);
-        }
-        .sidebar {
-            width: 250px;
-            background-color: #f8f8f8;
-            padding: 20px;
-            border-right: 2px solid #ff0000;
-            overflow-y: auto;
-        }
-        .sidebar h3 {
-            color: #ff0000;
-        }
-        .sidebar ul {
-            list-style: none;
-            padding: 0;
-        }
-        .sidebar li {
-            padding: 10px;
-            cursor: pointer;
-            border-bottom: 1px solid #ddd;
-            transition: background-color 0.3s;
-        }
-        .sidebar li:hover {
-            background-color: #ffcccc;
-        }
-        .main {
-            flex: 1;
-            padding: 20px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-        }
-        .email-list {
-            list-style: none;
-            padding: 0;
-            flex: 1;
-        }
-        .email-item {
-            padding: 15px;
-            border-bottom: 1px solid #ddd;
-            cursor: pointer;
-            transition: background-color 0.3s;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .email-item:hover {
-            background-color: #ffeeee;
-        }
-        .email-item.unread {
-            font-weight: bold;
-            background-color: #fff5f5;
-        }
-        .email-preview {
-            flex: 1;
-        }
-        .email-actions {
-            display: none;
-            gap: 5px;
-        }
-        .email-item:hover .email-actions {
-            display: flex;
-        }
-        .email-view {
-            display: none;
-            background-color: #f9f9f9;
-            padding: 20px;
-            border: 1px solid #ff0000;
-            border-radius: 5px;
-            margin-top: 20px;
-        }
-        .compose-form {
-            display: none;
-            background-color: #f9f9f9;
-            padding: 20px;
-            border: 1px solid #ff0000;
-            border-radius: 5px;
-        }
-        .compose-form input, .compose-form textarea {
-            width: 100%;
-            margin-bottom: 10px;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-        .compose-form button {
-            background-color: #ff0000;
-            color: #fff;
-            border: none;
-            padding: 10px 15px;
-            cursor: pointer;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-        .compose-form button:hover {
-            background-color: #cc0000;
-        }
-        .search-bar {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 20px;
-            border: 1px solid #ff0000;
-            border-radius: 5px;
-        }
-        .settings {
-            display: none;
-        }
-        .settings h3 {
-            color: #ff0000;
-        }
-        .toast {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background-color: #ff0000;
-            color: #fff;
-            padding: 10px;
-            border-radius: 5px;
-            display: none;
-            z-index: 1000;
-        }
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.5);
-            justify-content: center;
-            align-items: center;
-        }
-        .modal-content {
-            background-color: #fff;
-            padding: 20px;
-            border: 2px solid #ff0000;
-            border-radius: 10px;
-            width: 300px;
-            text-align: center;
-        }
-        .modal-content h2 {
-            color: #ff0000;
-        }
-        .modal-content button {
-            background-color: #ff0000;
-            color: #fff;
-            border: none;
-            padding: 10px;
-            cursor: pointer;
-            border-radius: 5px;
-            margin-top: 10px;
-        }
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-            }
-            .sidebar {
-                width: 100%;
-                border-right: none;
-                border-bottom: 2px solid #ff0000;
-            }
-            .email-item {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-    </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Webred GOV — </title>
+<style>
+  :root{
+    --red:#c8102e;
+    --light:#fff5f5;
+    --bg:#ffffff;
+    --muted:#666;
+    --card:#f9f9f9;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,Arial,Helvetica,sans-serif;background:var(--bg);color:#222}
+  header{
+    background: linear-gradient(90deg,var(--red),#fff);
+    padding:14px 20px;color:#fff;display:flex;align-items:center;justify-content:space-between;
+    box-shadow:0 1px 8px rgba(0,0,0,.07);
+    position:relative;
+  }
+  header h1{margin:0;font-size:18px;letter-spacing:1px;color:#fff}
+  .logout-btn{background:#fff;color:var(--red);border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+  nav{display:flex;gap:8px;padding:10px;background:var(--red);flex-wrap:wrap;justify-content:center}
+  nav button{background:#fff;border:none;color:var(--red);padding:8px 12px;border-radius:8px;cursor:pointer;min-width:88px}
+  .container{display:flex;height:calc(100vh - 110px)}
+  .sidebar{width:260px;border-right:3px solid var(--red);padding:18px;background:#fff;overflow:auto}
+  .sidebar h3{color:var(--red);margin-top:0}
+  .sidebar ul{list-style:none;padding:0;margin:0}
+  .sidebar li{padding:10px;border-radius:6px;cursor:pointer;border-bottom:1px solid #eee}
+  .sidebar li:hover{background:#fff0f0}
+  .main{flex:1;padding:18px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+  .search-bar{padding:10px;border:2px solid var(--red);border-radius:8px;width:100%;max-width:800px}
+  .panel{background:var(--card);border:1px solid #eee;padding:14px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+  .email-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+  .email-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:8px;border:1px solid #f0d5d8;background:#fff}
+  .email-item.unread{background:var(--light);font-weight:700}
+  .email-preview{flex:1}
+  .email-actions{display:flex;gap:6px}
+  .compose-form{display:none;flex-direction:column;gap:8px}
+  .compose-form input,.compose-form textarea{padding:10px;border:1px solid #ddd;border-radius:8px}
+  .compose-form button{align-self:flex-start;background:var(--red);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+  .email-view{display:none;padding:12px;border-radius:8px;border:1px solid var(--red);background:#fff}
+  .toast{position:fixed;right:18px;top:18px;background:var(--red);color:#fff;padding:10px 14px;border-radius:8px;display:none;z-index:9999}
+  .modal{position:fixed;left:0;top:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);z-index:9998}
+  .modal .modal-content{background:#fff;padding:20px;border-radius:10px;border:2px solid var(--red);width:420px;max-width:90%}
+  .fake-service {display:flex;flex-direction:column;gap:10px}
+  .fake-row{display:flex;gap:8px;align-items:center}
+  .btn-ghost{background:#fff;border:1px solid #ddd;padding:8px 10px;border-radius:8px;cursor:pointer}
+  footer{padding:8px 18px;color:var(--muted);font-size:13px;text-align:center}
+  @media(max-width:900px){
+    .container{flex-direction:column}
+    .sidebar{width:100%;border-right:none;border-bottom:3px solid var(--red)}
+  }
+</style>
 </head>
 <body>
-    <header>
-        <h1>WELCOME</h1>
-        <button class="logout-btn" onclick="logout()">Logout</button>
-    </header>
-    <nav>
-        <button onclick="showSection('inbox')">Inbox</button>
-        <button onclick="showSection('compose')">Compose</button>
-        <button onclick="showSection('sent')">Sent</button>
-        <button onclick="showSection('drafts')">Drafts</button>
-        <button onclick="showSection('trash')">Trash</button>
-        <button onclick="showSection('settings')">Settings</button>
-        <button onclick="showAccessDenied('calendar')">Calendar</button>
-        <button onclick="showAccessDenied('contacts')">Contacts</button>
-        <button onclick="showAccessDenied('tasks')">Tasks</button>
-        <button onclick="showAccessDenied('notes')">Notes</button>
-        <button onclick="showAccessDenied('drive')">Drive</button>
-    </nav>
-    <div class="container">
-        <div class="sidebar">
-            <h3>Folders</h3>
-            <ul>
-                <li onclick="showSection('inbox')">Inbox (<span id="inboxCount">0</span>)</li>
-                <li onclick="showSection('sent')">Sent</li>
-                <li onclick="showSection('drafts')">Drafts</li>
-                <li onclick="showSection('trash')">Trash</li>
-            </ul>
-            <h3>Services</h3>
-            <ul>
-                <li onclick="showAccessDenied('calendar')">Calendar</li>
-                <li onclick="showAccessDenied('contacts')">Contacts</li>
-                <li onclick="showAccessDenied('tasks')">Tasks</li>
-                <li onclick="showAccessDenied('notes')">Notes</li>
-                <li onclick="showAccessDenied('drive')">Drive</li>
-            </ul>
-        </div>
-        <div class="main">
-            <input type="text" class="search-bar" placeholder="Search emails..." onkeyup="searchEmails()">
-            
-            <div id="inbox" class="section">
-                <h2>Inbox</h2>
-                <ul class="email-list" id="emailList"></ul>
-            </div>
-            
-            <div id="compose" class="section compose-form">
-                <h2>Compose Email</h2>
-                <input type="email" placeholder="To" id="to">
-                <input type="text" placeholder="Subject" id="subject">
-                <textarea placeholder="Message" id="message" rows="10"></textarea>
-                <input type="file" id="attachment" multiple>
-                <button onclick="sendEmail()">Send</button>
-                <button onclick="saveDraft()">Save Draft</button>
-            </div>
-            
-            <div id="sent" class="section">
-                <h2>Sent</h2>
-                <ul class="email-list" id="sentList"></ul>
-            </div>
-            
-            <div id="drafts" class="section">
-                <h2>Drafts</h2>
-                <ul class="email-list" id="draftsList"></ul>
-            </div>
-            
-            <div id="trash" class="section">
-                <h2>Trash</h2>
-                <ul class="email-list" id="trashList"></ul>
-            </div>
-            
-            <div id="settings" class="section settings">
-                <h2>Settings</h2>
-                <h3>Account</h3>
-                <p>Email: user@example.com</p>
-                <h3>Preferences</h3>
-                <label><input type="checkbox" id="autoReply"> Auto-reply</label>
-                <label><input type="checkbox" id="notifications"> Notifications</label>
-                <button onclick="saveSettings()">Save</button>
-            </div>
-            
-            <div class="email-view" id="emailView">
-                <h3 id="emailSubject"></h3>
-                <p><strong>From:</strong> <span id="emailFrom"></span></p>
-                <p><strong>Date:</strong> <span id="emailDate"></span></p>
-                <div id="emailBody"></div>
-                <button onclick="replyEmail()">Reply</button>
-                <button onclick="deleteEmail()">Delete</button>
-            </div>
-        </div>
+  <header>
+    <h1>WEBRED GOV — </h1>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div style="font-size:12px;color:#fff;opacity:.95"> </div>
+      <button class="logout-btn" onclick="logout()">Logout</button>
     </div>
-    
-    <div class="toast" id="toast">Action completed!</div>
-    
-    <div class="modal" id="accessModal">
-        <div class="modal-content">
-            <h2>Access Denied</h2>
-            <p>You do not have permission to access this service.</p>
-            <button onclick="closeModal()">OK</button>
+  </header>
+
+  <nav>
+    <button onclick="simulateService('inbox')">Inbox</button>
+    <button onclick="showSection('compose')">Compose</button>
+    <button onclick="simulateService('sent')">Sent</button>
+    <button onclick="simulateService('drafts')">Drafts</button>
+    <button onclick="simulateService('trash')">Trash</button>
+    <button onclick="simulateService('calendar')">Calendar</button>
+    <button onclick="simulateService('contacts')">Contacts</button>
+    <button onclick="simulateService('drive')">Drive</button>
+    <button onclick="simulateService('tasks')">Tasks</button>
+    <button onclick="simulateService('notes')">Notes</button>
+  </nav>
+
+  <div class="container">
+    <aside class="sidebar panel">
+      <h3>Folders</h3>
+      <ul>
+        <li onclick="simulateService('inbox')">Inbox (<span id="inboxCount">0</span>)</li>
+        <li onclick="simulateService('sent')">Sent</li>
+        <li onclick="simulateService('drafts')">Drafts</li>
+        <li onclick="simulateService('trash')">Trash</li>
+      </ul>
+
+      <h3 style="margin-top:16px">Services</h3>
+      <ul>
+        <li onclick="simulateService('calendar')">Calendar</li>
+        <li onclick="simulateService('contacts')">Contacts</li>
+        <li onclick="simulateService('tasks')">Tasks</li>
+        <li onclick="simulateService('notes')">Notes</li>
+        <li onclick="simulateService('drive')">Drive</li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <input class="search-bar" placeholder="Search emails..." id="globalSearch" oninput="liveSearch()">
+
+      <div id="inboxPanel" class="panel" style="display:none">
+        <h2>Inbox</h2>
+        <ul class="email-list" id="emailList"></ul>
+      </div>
+
+      <div id="compose" class="panel compose-form">
+        <h2>Compose Email</h2>
+        <input id="to" type="email" placeholder="To">
+        <input id="subject" type="text" placeholder="Subject">
+        <textarea id="message" rows="8" placeholder="Message"></textarea>
+        <input id="attachment" type="file" multiple>
+        <div style="display:flex;gap:8px">
+          <button onclick="sendEmail()">Send (Simular)</button>
+          <button class="btn-ghost" onclick="saveDraft()">Save Draft</button>
+          <button class="btn-ghost" onclick="clearCompose()">Clear</button>
         </div>
+      </div>
+
+      <div id="sentPanel" class="panel" style="display:none">
+        <h2>Sent</h2>
+        <ul class="email-list" id="sentList"></ul>
+      </div>
+
+      <div id="draftsPanel" class="panel" style="display:none">
+        <h2>Drafts</h2>
+        <ul class="email-list" id="draftsList"></ul>
+      </div>
+
+      <div id="trashPanel" class="panel" style="display:none">
+        <h2>Trash</h2>
+        <ul class="email-list" id="trashList"></ul>
+      </div>
+
+      <div id="servicePanel" class="panel" style="display:none">
+        <h2 id="serviceTitle">Service</h2>
+        <div id="serviceContent"></div>
+      </div>
+
+      <div id="emailView" class="email-view panel" style="display:none">
+        <h3 id="emailSubject"></h3>
+        <p><strong>From:</strong> <span id="emailFrom"></span></p>
+        <p><strong>Date:</strong> <span id="emailDate"></span></p>
+        <div id="emailBody"></div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button onclick="replyEmail()">Reply</button>
+          <button class="btn-ghost" onclick="deleteEmail()">Delete</button>
+          <button class="btn-ghost" onclick="moveToFolder('trash')">Move to Trash</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">Mensagem</div>
+
+  <!-- Modal usado para simulação de serviços com muitos inputs falsos -->
+  <div id="serviceModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <h2 id="modalTitle">Simulating...</h2>
+      <div id="modalBody" class="fake-service"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+        <button class="btn-ghost" onclick="closeServiceModal()">Cancel</button>
+        <button onclick="finalizeFakeService()" style="background:var(--red);color:#fff;padding:8px 12px;border-radius:8px;border:none">Run</button>
+      </div>
     </div>
+  </div>
 
-    <script>
-        // Dados simulados armazenados em localStorage
-        let emails = JSON.parse(localStorage.getItem('emails')) || [
-            { id: 1, from: 'user1@example.com', subject: 'Welcome to Webmail', body: 'Welcome message body...', date: '2023-10-01', unread: true, folder: 'inbox' },
-            { id: 2, from: 'user2@example.com', subject: 'Update Notification', body: 'Update details...', date: '2023-10-02', unread: true, folder: 'inbox' },
-            { id: 3, from: 'user3@example.com', subject: 'Reminder', body: 'Reminder content...', date: '2023-10-03', unread: false, folder: 'inbox' }
-        ];
-        let sentEmails = JSON.parse(localStorage.getItem('sentEmails')) || [];
-        let drafts = JSON.parse(localStorage.getItem('drafts')) || [];
-        let trash = JSON.parse(localStorage.getItem('trash')) || [];
+  <footer>-----</footer>
 
-        function saveData() {
-            localStorage.setItem('emails', JSON.stringify(emails));
-            localStorage.setItem('sentEmails', JSON.stringify(sentEmails));
-            localStorage.setItem('drafts', JSON.stringify(drafts));
-            localStorage.setItem('trash', JSON.stringify(trash));
-        }
+<script>
+/* ======== STORAGE (Simulação local) ======== */
+let emails = JSON.parse(localStorage.getItem('emails')) || [
+  { id: 1, from: 'gov-notify@service.gov', subject: 'Bem-vindo ao Webred', body: '<p>Bem-vindo! Esta é uma mensagem de boas-vindas simulada.</p>', date: '2025-10-01', unread:true, folder:'inbox' },
+  { id: 2, from: 'alerts@intranet.gov', subject: 'Atualização de Sistema', body: '<p>O sistema passará por manutenção simulada.</p>', date: '2025-11-05', unread:true, folder:'inbox' },
+  { id: 3, from: 'hr@agency.gov', subject: 'Lembrete: Ponto', body: '<p>Não esqueça de registar o ponto (simulado).</p>', date: '2025-11-10', unread:false, folder:'inbox' }
+];
+let sentEmails = JSON.parse(localStorage.getItem('sentEmails')) || [];
+let drafts = JSON.parse(localStorage.getItem('drafts')) || [];
+let trash = JSON.parse(localStorage.getItem('trash')) || [];
 
-        function showSection(sectionId) {
-            const sections = document.querySelectorAll('.section');
-            sections.forEach(section => section.style.display = 'none');
-            document.getElementById(sectionId).style.display = 'block';
-            document.getElementById('emailView').style.display = 'none';
-            renderEmails(sectionId);
-        }
+function saveAll(){ localStorage.setItem('emails',JSON.stringify(emails)); localStorage.setItem('sentEmails',JSON.stringify(sentEmails)); localStorage.setItem('drafts',JSON.stringify(drafts)); localStorage.setItem('trash',JSON.stringify(trash)); updateCounts(); }
 
-        function renderEmails(folder) {
-            let list = [];
-            if (folder === 'inbox') list = emails.filter(e => e.folder === 'inbox');
-            else if (folder === 'sent') list = sentEmails;
-            else if (folder === 'drafts') list = drafts;
-            else if (folder === 'trash') list = trash;
+/* ======== UI INITIAL ======== */
+document.addEventListener('DOMContentLoaded',()=>{
+  updateCounts();
+  // start with inbox visible
+  simulateService('inbox', {autoOpen:false});
+});
 
-            const emailListEl = document.getElementById(folder === 'inbox' ? 'emailList' : folder + 'List');
-            emailListEl.innerHTML = '';
-            list.forEach(email => {
-                const li = document.createElement('li');
-                li.className = 'email-item' + (email.unread ? ' unread' : '');
-                li.innerHTML = `
-                    <div class="email-preview">
-                        <strong>${email.from}</strong> - ${email.subject} <small>(${email.date})</small>
-                    </div>
-                    <div class="email-actions">
-                        <button onclick="markAsRead(${email.id})">Mark Read</button>
-                        <button onclick="deleteEmail(${email.id})">Delete</button>
-                    </div>
-                `;
-                li.onclick = () => openEmail(email.id);
-                emailListEl.appendChild(li);
-            });
-            updateCounts();
-        }
+/* ======== HELPERS ======== */
+function showToast(msg, time=2800){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display='block';
+  setTimeout(()=> t.style.display='none', time);
+}
+function logout(){ showToast('Logging out (simulado)'); setTimeout(()=>{ window.location.href='index.html'; },800) }
+function randomInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
 
-        function updateCounts() {
-            const unreadCount = emails.filter(e => e.unread && e.folder === 'inbox').length;
-            document.getElementById('inboxCount').textContent = unreadCount;
-        }
+/* ======== RENDER EMAILS ======== */
+function renderEmails(folder){
+  const map = {inbox:'emailList', sent:'sentList', drafts:'draftsList', trash:'trashList'};
+  const elId = map[folder];
+  if(!elId) return;
+  const listEl = document.getElementById(elId);
+  listEl.innerHTML = '';
+  let list = [];
+  if(folder === 'inbox') list = emails.filter(e=>e.folder==='inbox');
+  else if(folder === 'sent') list = sentEmails.slice().reverse();
+  else if(folder === 'drafts') list = drafts.slice().reverse();
+  else if(folder === 'trash') list = trash.slice().reverse();
+  if(list.length===0){
+    const li = document.createElement('li');
+    li.className='email-item';
+    li.innerHTML = '<div class="email-preview" style="color:#999">— Nenhuma mensagem (simulada)</div>';
+    listEl.appendChild(li);
+    return;
+  }
+  list.forEach(email=>{
+    const li = document.createElement('li');
+    li.className = 'email-item' + (email.unread? ' unread' : '');
+    const preview = document.createElement('div'); preview.className='email-preview';
+    preview.innerHTML = `<strong>${escapeHtml(email.from)}</strong> — ${escapeHtml(email.subject)} <small style="color:#999">(${email.date})</small>`;
+    const actions = document.createElement('div'); actions.className='email-actions';
+    actions.innerHTML = `<button class="btn-ghost" onclick="markAsRead(${email.id}); event.stopPropagation()">Mark Read</button>
+                         <button class="btn-ghost" onclick="deleteEmail(${email.id}); event.stopPropagation()">Delete</button>`;
+    li.appendChild(preview); li.appendChild(actions);
+    li.onclick = ()=> openEmail(email.id, folder);
+    listEl.appendChild(li);
+  });
+}
 
-        function openEmail(id) {
-            const email = emails.find(e => e.id === id) || sentEmails.find(e => e.id === id) || drafts.find(e => e.id === id);
-            if (email) {
-                document.getElementById('emailSubject').textContent = email.subject;
-                document.getElementById('emailFrom').textContent = email.from;
-                document.getElementById('emailDate').textContent = email.date;
-                document.getElementById('emailBody').innerHTML = email.body;
-                document.getElementById('emailView').style.display = 'block';
-                email.unread = false;
-                saveData();
-                renderEmails('inbox');
-            }
-        }
+/* ======== OPEN EMAIL ======== */
+function openEmail(id, folder='inbox'){
+  let email = null;
+  if(folder==='inbox') email = emails.find(e=>e.id===id);
+  if(!email) email = sentEmails.find(e=>e.id===id) || drafts.find(e=>e.id===id) || trash.find(e=>e.id===id);
+  if(!email) return showToast('Email not found (simulado)');
+  document.getElementById('emailSubject').textContent = email.subject;
+  document.getElementById('emailFrom').textContent = email.from;
+  document.getElementById('emailDate').textContent = email.date;
+  document.getElementById('emailBody').innerHTML = email.body || '<i>(vazio)</i>';
+  // show view and hide others
+  hideAllSections();
+  document.getElementById('emailView').style.display = 'block';
+  if(email.unread){ email.unread = false; saveAll(); renderEmails('inbox'); }
+}
 
-        function markAsRead(id) {
-            const email = emails.find(e => e.id === id);
-            if (email) {
-                email.unread = false;
-                saveData();
-                renderEmails('inbox');
-                showToast('Marked as read');
-            }
-        }
+/* ======== CRUD SIMULADO ======== */
+function markAsRead(id){
+  const e = emails.find(x=>x.id===id);
+  if(e){ e.unread=false; saveAll(); renderEmails('inbox'); showToast('Marked as read (simulado)'); }
+}
+function deleteEmail(id){
+  // move to trash
+  let idx = emails.findIndex(x=>x.id===id);
+  if(idx!==-1){ const e = emails.splice(idx,1)[0]; e.folder='trash'; trash.push(e); saveAll(); renderEmails('inbox'); showToast('Moved to trash (simulado)'); return; }
+  idx = sentEmails.findIndex(x=>x.id===id);
+  if(idx!==-1){ const e = sentEmails.splice(idx,1)[0]; e.folder='trash'; trash.push(e); saveAll(); renderEmails('sent'); showToast('Moved to trash (simulado)'); return; }
+  showToast('Not found (simulado)');
+}
+function moveToFolder(folder){
+  // move currently viewed email (very naive)
+  const subj = document.getElementById('emailSubject').textContent;
+  let e = emails.find(x=>x.subject===subj) || sentEmails.find(x=>x.subject===subj) || drafts.find(x=>x.subject===subj);
+  if(!e) return showToast('Nenhum email aberto (simulado)');
+  // remove from arrays
+  emails = emails.filter(x=>x.id!==e.id);
+  sentEmails = sentEmails.filter(x=>x.id!==e.id);
+  drafts = drafts.filter(x=>x.id!==e.id);
+  e.folder = folder;
+  if(folder==='trash') trash.push(e);
+  else if(folder==='inbox') emails.push(e);
+  saveAll(); hideAllSections(); renderEmails(folder); showToast('Movido (simulado)');
+}
 
-        function deleteEmail(id) {
-            let email = emails.find(e => e.id === id);
-            if (!email) email = sentEmails.find(e => e.id === id);
-            if (email) {
-                email.folder = 'trash';
-                trash.push(email);
-                emails = emails.filter(e => e.id !== id);
-                sentEmails = sentEmails.filter(e => e.id !== id);
-                saveData();
-                renderEmails('inbox');
-                showToast('Moved to trash');
-            }
-        }
+/* ======== COMPOSE / SEND / DRAFT ======== */
+function showSection(id){
+  hideAllSections();
+  if(id==='compose'){ document.getElementById('compose').style.display='flex'; return; }
+  if(id==='inbox'){ document.getElementById('inboxPanel').style.display='block'; renderEmails('inbox'); return; }
+  if(id==='sent'){ document.getElementById('sentPanel').style.display='block'; renderEmails('sent'); return; }
+  if(id==='drafts'){ document.getElementById('draftsPanel').style.display='block'; renderEmails('drafts'); return; }
+  if(id==='trash'){ document.getElementById('trashPanel').style.display='block'; renderEmails('trash'); return; }
+}
+function hideAllSections(){
+  const ids = ['inboxPanel','compose','sentPanel','draftsPanel','trashPanel','emailView','servicePanel'];
+  ids.forEach(i=>document.getElementById(i).style.display='none');
+}
+function clearCompose(){ document.getElementById('to').value=''; document.getElementById('subject').value=''; document.getElementById('message').value=''; document.getElementById('attachment').value=''; }
+function sendEmail(){
+  const to = document.getElementById('to').value.trim();
+  const subject = document.getElementById('subject').value.trim();
+  const message = document.getElementById('message').value.trim();
+  if(!to || !subject || !message) return showToast('Preencha todos os campos (simulado)');
+  // Simulação de "envio" com progresso falsificado
+  showToast('Preparando envio (simulado)...', 1200);
+  showFakeProgress(`Enviando para ${to}`, 1200 + randomInt(600,1800), () => {
+    const newEmail = { id: Date.now(), from: 'me@webred.gov', to, subject, body: `<p>${escapeHtml(message).replace(/\n/g,'<br>')}</p>`, date: new Date().toISOString().split('T')[0], unread:false, folder:'sent' };
+    sentEmails.push(newEmail);
+    saveAll();
+    clearCompose();
+    showToast('Email enviado (simulado)');
+    showSection('sent');
+  });
+}
+function saveDraft(){
+  const to = document.getElementById('to').value.trim();
+  const subject = document.getElementById('subject').value.trim();
+  const message = document.getElementById('message').value.trim();
+  if(!subject && !message) return showToast('Nada para salvar');
+  const d = { id: Date.now(), from: 'me@webred.gov', to, subject, body: `<p>${escapeHtml(message).replace(/\n/g,'<br>')}</p>`, date: new Date().toISOString().split('T')[0], folder:'drafts' };
+  drafts.push(d); saveAll(); clearCompose(); showToast('Rascunho salvo (simulado)'); showSection('drafts');
+}
 
-        function replyEmail() {
-            const subject = 'Re: ' + document.getElementById('emailSubject').textContent;
-            document.getElementById('subject').value = subject;
-            showSection('compose');
-        }
+/* ======== SIMULAÇÃO DE SERVIÇOS ALEATÓRIOS ======== */
+function simulateService(service, opts={autoOpen:true}){
+  // Gera uma experiência "fake" com inputs aleatórios e processamento
+  const title = service.charAt(0).toUpperCase()+service.slice(1);
+  const modal = document.getElementById('serviceModal');
+  document.getElementById('modalTitle').textContent = `${title} — Simulação`;
+  const body = document.getElementById('modalBody');
+  body.innerHTML = ''; // limpa
 
-        function sendEmail() {
-            const to = document.getElementById('to').value;
-            const subject = document.getElementById('subject').value;
-            const message = document.getElementById('message').value;
-            if (to && subject && message) {
-                const newEmail = { id: Date.now(), from: 'user@example.com', to, subject, body: message, date: new Date().toISOString().split('T')[0], unread: false };
-                sentEmails.push(newEmail);
-                saveData();
-                showToast('Email sent');
-                clearCompose();
-                showSection('sent');
-            } else {
-                showToast('Fill all fields');
-            }
-        }
+  // criar alguns inputs e controles falsos aleatórios
+  const nControls = randomInt(3,9);
+  for(let i=0;i<nControls;i++){
+    const row = document.createElement('div'); row.className='fake-row';
+    const typeRoll = randomInt(0,5);
+    if(typeRoll===0){
+      const label = document.createElement('input'); label.placeholder=`Search ${service} #${i+1}`; label.style.flex='1'; row.appendChild(label);
+    } else if(typeRoll===1){
+      const sel = document.createElement('select'); sel.style.flex='1';
+      ['Option A','Option B','Option C','Option D'].forEach(opt=>{
+        const o = document.createElement('option'); o.textContent=opt; sel.appendChild(o);
+      });
+      row.appendChild(sel);
+      const btn = document.createElement('button'); btn.className='btn-ghost'; btn.textContent='Apply'; btn.onclick = ()=> showToast('Applied filter (simulado)');
+      row.appendChild(btn);
+    } else if(typeRoll===2){
+      const chk = document.createElement('label'); chk.style.display='flex'; chk.style.alignItems='center';
+      chk.innerHTML = `<input type="checkbox" style="margin-right:8px"> Enable  feature ${i+1}`; row.appendChild(chk);
+    } else if(typeRoll===3){
+      const t = document.createElement('textarea'); t.rows=2; t.placeholder=`Write a note for ${service}`; t.style.flex='1'; row.appendChild(t);
+    } else {
+      const p = document.createElement('div'); p.style.flex='1'; p.style.color='#333';
+      p.textContent = `-- entry #${i+1} — ${randomSentence()}`;
+      row.appendChild(p);
+      const gen = document.createElement('button'); gen.className='btn-ghost'; gen.textContent='Generate'; gen.onclick=()=>{
+        const fake = randomSentence();
+        showToast('Generated : '+fake, 1400);
+      };
+      row.appendChild(gen);
+    }
+    body.appendChild(row);
+  }
 
-        function saveDraft() {
-            const to = document.getElementById('to').value;
-            const subject = document.getElementById('subject').value;
-            const message = document.getElementById('message').value;
-            if (subject || message) {
-                const draft = { id: Date.now(), from: 'user@example.com', to, subject, body: message, date: new Date().toISOString().split('T')[0] };
-                drafts.push(draft);
-                saveData();
-                showToast('Draft saved');
-                clearCompose();
-                showSection('drafts');
-            }
-        }
+  // extras: botão "Autofill" que popula inputs com dados falsos
+  const autofill = document.createElement('div'); autofill.style.display='flex'; autofill.style.gap='8px'; autofill.style.marginTop='6px';
+  const autoBtn = document.createElement('button'); autoBtn.className='btn-ghost'; autoBtn.textContent='Autofill Random'; autoBtn.onclick = ()=> {
+    // preenche inputs/areas com dados aleatórios
+    const inputs = body.querySelectorAll('input[type="text"], input[type="email"], textarea, select');
+    inputs.forEach((el,idx)=>{
+      if(el.tagName==='SELECT') el.selectedIndex = randomInt(0, el.options.length-1);
+      else el.value = `fake-${service}-${randomInt(1000,9999)}${idx}`;
+    });
+    showToast('Autofill )');
+  };
+  autofill.appendChild(autoBtn);
+  body.appendChild(autofill);
 
-        function clearCompose() {
-            document.getElementById('to').value = '';
-            document.getElementById('subject').value = '';
-            document.getElementById('message').value = '';
-        }
+  // abrir modal
+  modal.style.display='flex';
+  modal.setAttribute('data-service', service);
 
-        function searchEmails() {
-            const query = document.querySelector('.search-bar').value.toLowerCase();
-            const items = document.querySelectorAll('.email-item');
-            items.forEach(item => {
-                item.style.display = item.textContent.toLowerCase().includes(query) ? 'block' : 'none';
-            });
-        }
+  if(opts.autoOpen){
+    // também mostramos o painel específico (inbox, sent...) se o serviço for email folders
+    if(['inbox','sent','drafts','trash'].includes(service)){
+      hideAllSections();
+      if(service==='inbox'){ document.getElementById('inboxPanel').style.display='block'; renderEmails('inbox'); }
+      if(service==='sent'){ document.getElementById('sentPanel').style.display='block'; renderEmails('sent'); }
+      if(service==='drafts'){ document.getElementById('draftsPanel').style.display='block'; renderEmails('drafts'); }
+      if(service==='trash'){ document.getElementById('trashPanel').style.display='block'; renderEmails('trash'); }
+    } else {
+      // show service panel with summary and open modal for deep simulation
+      hideAllSections();
+      document.getElementById('servicePanel').style.display='block';
+      document.getElementById('serviceTitle').textContent = `${service.toUpperCase()} (Simulado)`;
+      document.getElementById('serviceContent').innerHTML = `<p>Quick summary — ${randomSentence()}</p><p style="color:#666">Clique em Run para abrir a avançada com inputs falsos.</p>
+        <div style="margin-top:8px"><button onclick="openServiceModalFromPanel('${service}')" class="btn-ghost">Open Simulation</button></div>`;
+    }
+  }
+}
 
-        function saveSettings() {
-            const autoReply = document.getElementById('autoReply').checked;
-            const notifications = document.getElementById('notifications').checked;
-            localStorage.setItem('settings', JSON.stringify({ autoReply, notifications }));
-            showToast('Settings saved');
-        }
+/* ======== MODAL HANDLERS ======== */
+function openServiceModalFromPanel(service){
+  simulateService(service);
+}
+function closeServiceModal(){ document.getElementById('serviceModal').style.display='none'; }
+function finalizeFakeService(){
+  // Faz um processamento aleatório e simula resultados
+  const service = document.getElementById('serviceModal').getAttribute('data-service') || 'service';
+  const modalBody = document.getElementById('modalBody');
+  // collect 'fake' values
+  const inputs = modalBody.querySelectorAll('input,textarea,select');
+  const collected = [];
+  inputs.forEach(inp=>{
+    if(inp.tagName==='SELECT') collected.push(inp.options[inp.selectedIndex].text);
+    else collected.push(inp.value || '(blank)');
+  });
+  closeServiceModal();
+  showFakeProgress(`Processando ${service}...`, randomInt(900,2200), ()=>{
+    // fake outcome: add a random email if service is calendar/contacts etc to inbox as test
+    if(service==='contacts' && Math.random()>0.4){
+      const fake = { id: Date.now()+randomInt(1,999), from: `${collected[0]||'contact'}@contacts.gov`, subject: `New contact: ${collected[0]||'Unknown'}`, body: `<p>Contato adicionado (simulado)</p>`, date: new Date().toISOString().split('T')[0], unread:true, folder:'inbox' };
+      emails.push(fake); saveAll(); renderEmails('inbox');
+      showToast('Contato criado — notificação enviada (simulado)');
+    } else if(service==='calendar' && Math.random()>0.4){
+      const fake = { id: Date.now()+randomInt(1,999), from: 'calendar@webred.gov', subject: `Evento Simulado — ${randomSentence(3)}`, body: `<p>Evento criado (simulado)</p>`, date: new Date().toISOString().split('T')[0], unread:true, folder:'inbox' };
+      emails.push(fake); saveAll(); renderEmails('inbox');
+      showToast('Evento criado (simulado) e notificação enviada');
+    } else {
+      showToast(`${service} executed (simulado)`, 2200);
+    }
+  });
+}
 
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.style.display = 'block';
-            setTimeout(() => toast.style.display = 'none', 3000);
-        }
+/* ======== FAKE PROGRESS VISUAL ======== */
+function showFakeProgress(text, duration, cb){
+  const orig = document.getElementById('toast');
+  // create a temporary progress modal
+  const modal = document.createElement('div');
+  modal.style.position='fixed'; modal.style.left='50%'; modal.style.top='50%'; modal.style.transform='translate(-50%,-50%)';
+  modal.style.background='#fff'; modal.style.border='2px solid var(--red)'; modal.style.padding='20px'; modal.style.borderRadius='10px'; modal.style.zIndex=10000;
+  modal.innerHTML = `<div style="font-weight:700;margin-bottom:8px">${escapeHtml(text)}</div>
+    <div style="height:10px;background:#eee;border-radius:6px;overflow:hidden">
+      <div id="fakeBar" style="height:100%;width:0%;background:var(--red);transition:width 200ms linear"></div>
+    </div>
+    <div style="margin-top:8px;color:#666;font-size:13px" id="fakePct">0%</div>`;
+  document.body.appendChild(modal);
+  const bar = modal.querySelector('#fakeBar'); const pct = modal.querySelector('#fakePct');
+  const start = Date.now();
+  const tick = setInterval(()=>{
+    const t = Math.min(1, (Date.now()-start)/duration);
+    const w = Math.floor(t*100);
+    bar.style.width = w + '%';
+    pct.textContent = w + '%';
+    if(t>=1){ clearInterval(tick); setTimeout(()=>{ document.body.removeChild(modal); if(cb) cb(); },350); }
+  },80);
+}
 
-        function showAccessDenied(service) {
-            document.getElementById('accessModal').style.display = 'flex';
-        }
+/* ======== SEARCH ======== */
+function liveSearch(){
+  const q = document.getElementById('globalSearch').value.toLowerCase();
+  const lists = ['emailList','sentList','draftsList','trashList'];
+  lists.forEach(id=>{
+    const root = document.getElementById(id);
+    if(!root) return;
+    root.querySelectorAll('.email-item').forEach(li=>{
+      li.style.display = li.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+    });
+  });
+}
 
-        function closeModal() {
-            document.getElementById('accessModal').style.display = 'none';
-        }
+/* ======== MISC UTIL ======== */
+function updateCounts(){
+  const unread = emails.filter(e=>e.unread && e.folder==='inbox').length;
+  document.getElementById('inboxCount').textContent = unread;
+}
+function randomSentence(words=8){
+  const dict = ['sistema','simulado','serviço','agente','evento','registro','notificação','alerta','processo','entrada','dados','usuario','privado','segurança','tempo','rotina','tarefa','agenda'];
+  let out = [];
+  for(let i=0;i<words;i++) out.push(dict[randomInt(0,dict.length-1)]);
+  return out.map((s,i)=> i===0? capitalize(s) : s).join(' ') + '.';
+}
+function capitalize(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function escapeHtml(unsafe){
+  if(!unsafe && unsafe !== 0) return '';
+  return String(unsafe).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
 
-        function logout() {
-            window.location.href = 'index.html';
-        }
+/* ======== UTILITY: open inbox programmatically ======== */
+function openInboxWithFakeInputs(){
+  simulateService('inbox');
+}
 
-        // Inicialização
+/* ======== KEYBOARD SHORTCUTS (simulados) ======== */
+document.addEventListener('keydown', (e)=>{
+  if(e.ctrlKey && e.key === 'i'){ e.preventDefault(); simulateService('inbox'); }
+  if(e.ctrlKey && e.key === 'n'){ e.preventDefault(); showSection('compose'); }
+});
+
+/* ======== SANITY: save when page unloads ======== */
+window.addEventListener('beforeunload', ()=> saveAll());
+
+</script>
+</body>
+</html>
